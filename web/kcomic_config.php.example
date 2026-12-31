@@ -1,0 +1,32 @@
+<?php
+/** Kurage Comic の設定。このファイルを kcomic_config.php という名前で、kcomic.php と同じ場所に置く。 */
+define('KCM_ORG_NAME', '株式会社サンプル');                  // 画面に出す店や会社の名前
+define('KCM_SETUP_PASS', '');                            // 最初の1人を登録するときだけ使う合言葉。長いものを決めて書く。登録が済んだら空にする
+
+// ---- Claude Code などの AI をつなぐ入口（MCP）。使わないなら空のまま（閉じている） ----
+// 24字以上。作り方の例: php -r "echo bin2hex(random_bytes(24));"
+define('KCM_MCP_TOKEN', '');
+
+// ---- 画面の「AI に、台本の案を頼む」（OpenAI 互換の API）。使わないなら空のまま ----
+// 商品の名前、事実、選んだ困りごと、題、登場人物が、ここに書いたつなぎ先へ送られる
+define('KCM_API_BASE', '');                              // 例 'http://192.0.2.10:11434/v1'（社内の Ollama）・'https://api.openai.com/v1'
+define('KCM_API_KEY', '');                               // 社内の Ollama なら、空でない文字を何か入れる（例 'local'）
+define('KCM_MODEL', '');                                 // 例 'gemma4:12b-it-qat'
+define('KCM_JSON_MODE', true);                           // 返事の形。'schema'＝形まで指定（Ollama はこれ）・true＝JSON とだけ指定・false＝指定しない
+// define('KCM_EXTRA_PARAMS', array('reasoning_effort' => 'none'));   // 社内の Ollama で gemma4 など考える型のモデルを使うとき
+
+// ---- 画面の「このコマの絵を頼む」（OpenAI 互換の /images/generations）。使わないなら空のまま ----
+// 登場人物と場面の文が送られる。使う前に、その画像 AI の利用条件（商用に使えるか、AI の絵だと書く決まりがあるか）を人が読む
+// 返事が b64_json か data: の形の画像 AI で使える（画像の場所の URL だけを返すものは使えない）
+define('KCM_IMG_BASE', '');                              // 例 'https://api.openai.com/v1'
+define('KCM_IMG_KEY', '');
+define('KCM_IMG_MODEL', '');
+define('KCM_IMG_SIZE', '1024x1024');                     // 正方形に近い形が向いている
+// define('KCM_IMG_STYLE', '日本の漫画のような、線のはっきりした、色の少ない絵。背景は簡単に。文字、吹き出し、ロゴは入れない。');   // 絵柄。全部のコマに付く
+
+define('KCM_DAY_MAX', 200);                              // AI の回数の上限（1日。台本と絵を合わせて）
+define('KCM_PERSON_HOUR', 40);                           // 1人の1時間
+
+// define('KCM_BRAND_COLOR', '#8a3b12');                 // 画面の色（白い字が読める濃さの色）
+// define('KCM_DATA_DIR', __DIR__ . '/kcomic_data');     // データの置き場。公開フォルダの外に置けるなら、そのほうが安全
+// define('KCM_FONT', __DIR__ . '/font/MPLUSRounded1c-Bold.ttf');   // 字を替えるとき（TrueType。日本語の字が全部入ったもの）

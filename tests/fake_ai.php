@@ -1,0 +1,7 @@
+<?php
+/** 試験用の AI。決まった台本と、小さな絵を返す。渡された文を残す（渡してはいけないものが混ざらないかを見るため）。 */
+$j = json_decode((string)file_get_contents('php://input'), true); $img = str_contains((string)$_SERVER['REQUEST_URI'], 'images/generations'); if ($f = getenv('KCM_FAKE_LOG')) file_put_contents($f, ($img ? 'IMG:' . $j['prompt'] : (string)(end($j['messages'])['content'] ?? '')) . "\n", FILE_APPEND); header('Content-Type: application/json');
+if ($img) { $m = imagecreatetruecolor(512, 512); imagefill($m, 0, 0, imagecolorallocate($m, 240, 220, 190)); ob_start(); imagepng($m); $b = base64_encode((string)ob_get_clean()); echo json_encode(array('data' => array(str_contains($j['prompt'], '別の形') ? array('url' => 'data:image/png;base64,' . $b) : array('b64_json' => $b)))); exit; }
+$u = (string)end($j['messages'])['content']; $f = array(); if (preg_match('/事実:\n(.*)$/su', $u, $m)) $f = array_map(fn($x) => ltrim($x, '- '), explode("\n", trim($m[1]))); $n = preg_match('/伝える8コマ/u', $u) ? 8 : 4; $k = array();
+for ($i = 0; $i < $n; $i++) $k[] = array('fact' => $i === 2 ? $f[0] : ($i === 3 ? '無い事実' : 'なし'), 'scene' => '机の前で考える人', 'cap' => $i ? '' : '月曜の朝', 'left' => $i === 1 ? '満足度98%らしいよ' : ($i ? 'どう置こうかな' : '「どうしようかな」'), 'right' => $i === 0 ? 'なし' : '');
+echo json_encode(array('choices' => array(array('message' => array('content' => json_encode(array('koma' => $k, 'end' => '中身は、商品のページで'), JSON_UNESCAPED_UNICODE))))), JSON_UNESCAPED_UNICODE);
